@@ -20,6 +20,7 @@ function stride_glide_register_blocks() {
 		'stride_glide/route-map',
 		'stride_glide/stats-dashboard',
 		'stride_glide/cartoon-illustrations',
+		'stride_glide/join-cta',
 	);
 
 	foreach ( $blocks as $block ) {
@@ -146,6 +147,20 @@ function stride_glide_render_stride_glide_cartoon_illustrations( $attributes ) {
 			<p class="sg-eyebrow">Premium details</p>
 			<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Every little detail matters</h2>
 			<p class="sg-subtitle" style="margin-top:1rem;">Surface-checked routes, graded trails and photo-verified route maps &mdash; professional standards for skating and running.</p>
+		</div>
+	</section>
+	<?php return ob_get_clean();
+}
+
+/** Join CTA block render (target for the Join menu link). */
+function stride_glide_render_stride_glide_join_cta( $attributes ) {
+	ob_start(); ?>
+	<section class="sg-section sg-join" id="join">
+		<div class="sg-container" style="max-width:760px;text-align:center;">
+			<p class="sg-eyebrow">Join Stride &amp; Glide</p>
+			<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);color:#faf7f2;">Plan your next route</h2>
+			<p class="sg-subtitle" style="margin:1rem auto 2rem;">Skating or running around Bexleyheath and Dartford? Tell us your favourite route and help others discover it.</p>
+			<a class="sg-btn sg-btn--gold" href="mailto:hello@strideandglide.example"><?php esc_html_e( 'Email us your route', 'stride-glide' ); ?></a>
 		</div>
 	</section>
 	<?php return ob_get_clean();

@@ -29,6 +29,7 @@ get_header();
 			echo stride_glide_render_stride_glide_stats_dashboard( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo stride_glide_render_stride_glide_route_map( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo stride_glide_render_stride_glide_cartoon_illustrations( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo stride_glide_render_stride_glide_join_cta( array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		endif;
 	endwhile;
 	?>

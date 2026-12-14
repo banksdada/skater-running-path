@@ -68,4 +68,5 @@
 	simple('Stats Dashboard', 'stats-dashboard', 'chart-bar', 'Animated numbers and stats. Preview shows on the published page.');
 	simple('Route Map', 'route-map', 'location', 'Interactive skating & running route map. Preview shows on the published page.');
 	simple('Cartoon Illustrations', 'cartoon-illustrations', 'smiley', 'Route illustrations. Preview shows on the published page.');
+	simple('Join CTA', 'join-cta', 'heart', 'Plan a route call-to-action (menu Join link target). Preview shows on the published page.');
 })();

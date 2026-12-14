@@ -4,7 +4,7 @@ Theme URI: https://webawesome.co.uk
 Author: webawesome.co.uk (Banks Dada)
 Author URI: https://webawesome.co.uk
 Description: Premium skating & running routes association microsite theme built on the Magic UI design system. Cinematic video, moving images, interactive maps, animated dashboards, graphics and cartoon layers.
-Version: 1.0.4
+Version: 1.0.5
 Requires at least: 6.5
 Requires PHP: 7.4
 License: MIT
@@ -387,6 +387,11 @@ img { max-width: 100%; display: block; }
 .sg-bento__value { font-family: var(--sg-font-serif); font-size: 1.4rem; font-weight: 700; color: var(--sg-ink); }
 
 /* ── Map ── */
+/* Map pins (inline SVG divIcons — no image files to break) */
+.sg-map-pin { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--sg-gold); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.35); border: 2px solid #fff; }
+.sg-map-pin svg { transform: rotate(45deg); }
+.sg-join { background: var(--sg-ink); color: var(--sg-paper); text-align: center; }
+.sg-join .sg-subtitle { color: rgba(250,247,242,0.8); }
 .sg-map-wrap {
   position: relative; border-radius: var(--sg-radius);
   overflow: hidden; border: 1px solid var(--sg-stone); box-shadow: var(--sg-shadow);

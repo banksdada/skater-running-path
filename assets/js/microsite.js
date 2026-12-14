@@ -82,9 +82,16 @@
 				[51.445, 0.219, 'Dartford Riverside Trail', '4.6 km • Running • Moderate']
 			];
 		var bounds = [];
+		var markerIcon = L.divIcon({
+			className: '',
+			html: '<div class="sg-map-pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></div>',
+			iconSize: [32, 32],
+			iconAnchor: [16, 30],
+			popupAnchor: [0, -28]
+		});
 		items.forEach(function (r) {
 			if (!r[0] || !r[1]) { return; }
-			L.marker([r[0], r[1]]).addTo(map)
+			L.marker([r[0], r[1]], { icon: markerIcon, title: r[2], keyboard: true }).addTo(map)
 				.bindPopup('<b>' + escapeHtml(r[2]) + '</b><br>' + escapeHtml(r[3]));
 			bounds.push([r[0], r[1]]);
 		});
