@@ -48,10 +48,11 @@ function stride_glide_customizer( $wp_customize ) {
 		'default'           => '#0891b2',
 		'sanitize_callback' => 'sanitize_hex_color',
 	) );
-	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'stride_glide_accent_color', array(
+	$wp_customize->add_control( 'stride_glide_accent_color', array(
+		'type'    => 'color',
 		'label'   => __( 'Accent colour', 'stride-glide' ),
 		'section' => 'stride_glide_brand',
-	) ) );
+	) );
 
 	$wp_customize->add_setting( 'stride_glide_map_tiles', array(
 		'default'           => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
