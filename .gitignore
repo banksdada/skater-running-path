@@ -1,0 +1,14 @@
+# Stride & Glide WordPress theme — skater-running-path
+
+# Generated preview artifact (regenerate from preview/index.html)
+preview/screenshot.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

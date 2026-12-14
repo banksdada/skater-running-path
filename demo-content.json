@@ -1,0 +1,41 @@
+{
+  "skating_route": [
+    {
+      "title": "Bexleyheath Park Smooth Loop",
+      "content": "Flat, smooth tarmac loop in Bexleyheath Park. Ideal for inline and quad skates. Best early morning before the park fills up.",
+      "meta": { "route_distance": "3.2 km", "route_duration": "25 min", "route_difficulty": "Easy", "route_surface": "Smooth tarmac", "route_lat": "51.448", "route_lng": "0.042" }
+    },
+    {
+      "title": "Danson Park Skate Circuit",
+      "content": "Wide paved circuit around Danson Park lake. Gentle bends, good sightlines, sheltered in wind.",
+      "meta": { "route_distance": "2.1 km", "route_duration": "18 min", "route_difficulty": "Easy", "route_surface": "Paved path", "route_lat": "51.462", "route_lng": "0.071" }
+    },
+    {
+      "title": "Dartford Central Skate Plaza",
+      "content": "Smooth plaza skating in Dartford town centre. Flat ground, benches and cafe stops nearby.",
+      "meta": { "route_distance": "1.4 km", "route_duration": "15 min", "route_difficulty": "Easy", "route_surface": "Smooth plaza", "route_lat": "51.444", "route_lng": "0.219" }
+    }
+  ],
+  "running_route": [
+    {
+      "title": "Bexleyheath 5K Loop",
+      "content": "Measured 5K loop through Bexleyheath parkland. Flat and fast, with 1K markers for interval training.",
+      "meta": { "route_distance": "5.0 km", "route_duration": "28 min avg", "route_difficulty": "Easy", "route_surface": "Park paths", "route_lat": "51.448", "route_lng": "0.042" }
+    },
+    {
+      "title": "Danson Park Running Circuit",
+      "content": "Mostly flat running circuit around the lake, with marked 2K and 5K options. Popular Saturday community run route.",
+      "meta": { "route_distance": "2.0 km", "route_duration": "12 min avg", "route_difficulty": "Easy", "route_surface": "Lakeside path", "route_lat": "51.462", "route_lng": "0.071" }
+    },
+    {
+      "title": "Dartford Riverside Trail",
+      "content": "Riverside path along the Darent in Dartford. Long, straight sections — great for tempo runs at sunset.",
+      "meta": { "route_distance": "4.6 km", "route_duration": "26 min avg", "route_difficulty": "Moderate", "route_surface": "Riverside trail", "route_lat": "51.438", "route_lng": "0.210" }
+    },
+    {
+      "title": "Lesnes Abbey Woods Trail",
+      "content": "Woodland trail near Abbey Wood with varied terrain. Best for active runners who want hills and shade.",
+      "meta": { "route_distance": "6.2 km", "route_duration": "38 min avg", "route_difficulty": "Moderate", "route_surface": "Woodland trail", "route_lat": "51.455", "route_lng": "0.132" }
+    }
+  ]
+}
