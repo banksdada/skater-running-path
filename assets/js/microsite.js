@@ -50,20 +50,20 @@
 			L.Icon.Default.prototype.options.iconRetinaUrl = data.icon2xUrl;
 			L.Icon.Default.prototype.options.shadowUrl = data.shadowUrl;
 		}
-		var tiles = config.mapTiles || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+		var tiles = config.mapTiles || 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 		var map = L.map('sg-map', { scrollWheelZoom: false }).setView([51.455, 0.09], 12);
 		var tileLayer = L.tileLayer(tiles, {
-			attribution: '&copy; OpenStreetMap contributors',
+			attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+			subdomains: 'abcd',
 			maxZoom: 19
 		}).addTo(map);
-		// Fall back to CARTO basemap tiles if the primary tile host is blocked.
+		// Fall back to OpenStreetMap tiles if the primary tile host is blocked. No API key needed for either source.
 		var fallbackUsed = false;
 		tileLayer.on('tileerror', function () {
 			if (!fallbackUsed) {
 				fallbackUsed = true;
-				L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-					attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-					subdomains: 'abcd',
+				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					attribution: '&copy; OpenStreetMap contributors',
 					maxZoom: 19
 				}).addTo(map);
 			}
