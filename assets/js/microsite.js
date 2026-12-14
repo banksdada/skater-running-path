@@ -39,4 +39,24 @@
 			menu.style.display = open ? 'none' : 'flex';
 		});
 	}
+
+	// Interactive skating & running route map (Leaflet)
+	var mapEl = document.getElementById('sg-map');
+	if (mapEl && window.L) {
+		var config = window['stride-glide'] || {};
+		var tiles = config.mapTiles || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+		var map = L.map('sg-map', { scrollWheelZoom: false }).setView([51.455, 0.09], 12);
+		L.tileLayer(tiles, {
+			attribution: '&copy; OpenStreetMap contributors',
+			maxZoom: 19
+		}).addTo(map);
+		var routes = [
+			[51.448, 0.042, 'Bexleyheath Park Loop', '3.2 km • Skating • Easy'],
+			[51.462, 0.071, 'Danson Park', '2.1 km • Running • Easy'],
+			[51.445, 0.219, 'Dartford Riverside Trail', '4.6 km • Running • Moderate']
+		];
+		routes.forEach(function (r) {
+			L.marker([r[0], r[1]]).addTo(map).bindPopup('<b>' + r[2] + '</b><br>' + r[3]);
+		});
+	}
 })();
