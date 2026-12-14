@@ -156,11 +156,52 @@ function stride_glide_render_stride_glide_cartoon_illustrations( $attributes ) {
 function stride_glide_render_stride_glide_join_cta( $attributes ) {
 	ob_start(); ?>
 	<section class="sg-section sg-join" id="join">
-		<div class="sg-container" style="max-width:760px;text-align:center;">
-			<p class="sg-eyebrow">Join Stride &amp; Glide</p>
-			<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);color:#faf7f2;">Plan your next route</h2>
-			<p class="sg-subtitle" style="margin:1rem auto 2rem;">Skating or running around Bexleyheath and Dartford? Tell us your favourite route and help others discover it.</p>
-			<a class="sg-btn sg-btn--gold" href="mailto:hello@strideandglide.example"><?php esc_html_e( 'Email us your route', 'stride-glide' ); ?></a>
+		<div class="sg-container">
+			<div class="sg-join__grid">
+				<div class="sg-join__media" aria-hidden="true">
+					<img class="sg-join__img sg-join__img--1" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&amp;q=80" alt="" loading="lazy">
+					<img class="sg-join__img sg-join__img--2" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&amp;q=80" alt="" loading="lazy">
+					<img class="sg-join__img sg-join__img--3" src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=800&amp;q=80" alt="" loading="lazy">
+				</div>
+				<div class="sg-join__card">
+					<p class="sg-eyebrow">Join Stride &amp; Glide</p>
+					<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Plan your next route</h2>
+					<p class="sg-subtitle" style="margin:0.75rem 0 1.5rem;">Skating or running around Bexleyheath and Dartford? Tell us your favourite route and help others discover it.</p>
+					<form id="sg-join-form" class="sg-join__form" method="post">
+						<div class="sg-join__field">
+							<label for="sg-join-name"><?php esc_html_e( 'Full name', 'stride-glide' ); ?></label>
+							<input id="sg-join-name" name="name" type="text" required autocomplete="name">
+						</div>
+						<div class="sg-join__field">
+							<label for="sg-join-email"><?php esc_html_e( 'Email address', 'stride-glide' ); ?></label>
+							<input id="sg-join-email" name="email" type="email" required autocomplete="email">
+						</div>
+						<div class="sg-join__field">
+							<label for="sg-join-phone"><?php esc_html_e( 'Phone (optional)', 'stride-glide' ); ?></label>
+							<input id="sg-join-phone" name="phone" type="tel" autocomplete="tel">
+						</div>
+						<div class="sg-join__field">
+							<label for="sg-join-activity"><?php esc_html_e( 'Activity', 'stride-glide' ); ?></label>
+							<select id="sg-join-activity" name="activity">
+								<option><?php esc_html_e( 'Roller skating', 'stride-glide' ); ?></option>
+								<option><?php esc_html_e( 'Running', 'stride-glide' ); ?></option>
+								<option><?php esc_html_e( 'Both', 'stride-glide' ); ?></option>
+							</select>
+						</div>
+						<div class="sg-join__field">
+							<label for="sg-join-message"><?php esc_html_e( 'Your favourite route', 'stride-glide' ); ?></label>
+							<textarea id="sg-join-message" name="message" rows="4" placeholder="<?php esc_attr_e( 'Describe the route — where it starts, surface, distance…', 'stride-glide' ); ?>"></textarea>
+						</div>
+						<button class="sg-btn sg-btn--gold" type="submit"><?php esc_html_e( 'Send route suggestion', 'stride-glide' ); ?></button>
+						<p class="sg-join__note"><?php esc_html_e( 'Demo form — submitting prepares an email with your details.', 'stride-glide' ); ?></p>
+					</form>
+					<div id="sg-join-success" class="sg-join__success" hidden>
+						<h3><?php esc_html_e( 'Thank you!', 'stride-glide' ); ?></h3>
+						<p><?php esc_html_e( 'Your route suggestion is ready to send. Tap below to open it in your email app.', 'stride-glide' ); ?></p>
+						<a id="sg-join-mailto" class="sg-btn sg-btn--gold" href="mailto:hello@strideandglide.example"><?php esc_html_e( 'Send by email', 'stride-glide' ); ?></a>
+					</div>
+				</div>
+			</div>
 		</div>
 	</section>
 	<?php return ob_get_clean();
