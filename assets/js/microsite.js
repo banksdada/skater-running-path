@@ -114,13 +114,19 @@
 			subdomains: 'abcd',
 			maxZoom: 19
 		}).addTo(map);
-		// Fall back to OpenStreetMap tiles if the primary tile host is blocked. No API key needed for either source.
-		var fallbackUsed = false;
+		// Fall back through tile sources if a host is blocked. No API key needed for any of them.
+		var fallbackStage = 0;
 		tileLayer.on('tileerror', function () {
-			if (!fallbackUsed) {
-				fallbackUsed = true;
+			if (fallbackStage === 0) {
+				fallbackStage = 1;
 				L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 					attribution: '&copy; OpenStreetMap contributors',
+					maxZoom: 19
+				}).addTo(map);
+			} else if (fallbackStage === 1) {
+				fallbackStage = 2;
+				L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+					attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
 					maxZoom: 19
 				}).addTo(map);
 			}

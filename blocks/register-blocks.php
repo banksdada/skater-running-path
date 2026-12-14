@@ -42,8 +42,8 @@ function stride_glide_register_blocks() {
 function stride_glide_render_stride_glide_hero_video( $attributes ) {
 	$video = esc_url( $attributes['videoUrl'] ?? '' );
 	if ( '' === $video ) {
-		// Placeholder demo video — replace with your own footage via the block settings.
-		$video = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+		// Self-hosted cinematic running footage (Coverr free licence) — replace via block settings.
+		$video = STRIDE_GLIDE_THEME_URI . '/assets/video/hero-running.mp4';
 	}
 	$title = esc_html( $attributes['title'] ?: 'Skate. Run. Explore.' );
 	$subtitle = esc_html( $attributes['subtitle'] ?? '' );
