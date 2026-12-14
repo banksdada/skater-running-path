@@ -107,11 +107,12 @@
 			L.Icon.Default.prototype.options.iconRetinaUrl = data.icon2xUrl;
 			L.Icon.Default.prototype.options.shadowUrl = data.shadowUrl;
 		}
-		var tiles = config.mapTiles || 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+		var tiles = data.iconUrl ? data.iconUrl.replace('/assets/img/leaflet/marker-icon.png', '/assets/tiles/{z}/{x}/{y}.png') : (config.mapTiles || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
 		var map = L.map('sg-map', { scrollWheelZoom: false }).setView([51.455, 0.09], 12);
 		var tileLayer = L.tileLayer(tiles, {
-			attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-			subdomains: 'abcd',
+			attribution: '&copy; OpenStreetMap contributors',
+			minZoom: 12,
+			maxNativeZoom: 13,
 			maxZoom: 19
 		}).addTo(map);
 		// Fall back through tile sources if a host is blocked. No API key needed for any of them.
