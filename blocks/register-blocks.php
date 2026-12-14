@@ -40,12 +40,19 @@ function stride_glide_register_blocks() {
 /** Hero video block render. */
 function stride_glide_render_stride_glide_hero_video( $attributes ) {
 	$video = esc_url( $attributes['videoUrl'] ?? '' );
-	$title = esc_html( $attributes['title'] ?? 'Skate. Run. Explore.' );
+	if ( '' === $video ) {
+		// Placeholder demo video — replace with your own footage via the block settings.
+		$video = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+	}
+	$title = esc_html( $attributes['title'] ?: 'Skate. Run. Explore.' );
 	$subtitle = esc_html( $attributes['subtitle'] ?? '' );
+	if ( '' === $subtitle ) {
+		$subtitle = 'Graded skating and running routes across Bexleyheath and Dartford.';
+	}
 	ob_start(); ?>
-	<section class="sg-hero">
+	<section class="sg-hero" id="home">
 		<?php if ( $video ) : ?>
-			<video class="sg-hero-video" autoplay loop muted playsinline>
+			<video class="sg-hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1600&amp;q=80">
 				<source src="<?php echo $video; ?>" type="video/mp4">
 			</video>
 		<?php endif; ?>
@@ -68,15 +75,25 @@ function stride_glide_render_stride_glide_hero_video( $attributes ) {
 /** Moving marquee block render. */
 function stride_glide_render_stride_glide_moving_marquee( $attributes ) {
 	ob_start(); ?>
-	<section class="sg-marquee-wrap">
+	<section class="sg-marquee-wrap" id="skating">
 		<div class="sg-container">
 			<p class="sg-eyebrow">On the move, around Bexleyheath & Dartford</p>
 			<div class="sg-marquee-track">
-				<?php for ( $i = 1; $i <= 6; $i++ ) : ?>
+				<?php
+				$marquee_images = array(
+					array( 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80', 'Runner tying her shoes' ),
+					array( 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80', 'Runners on a track' ),
+					array( 'https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=800&q=80', 'Skater mid-trick' ),
+					array( 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80', 'Workout session outdoors' ),
+					array( 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800&q=80', 'Runner sprinting' ),
+					array( 'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&q=80', 'Race in motion' ),
+				);
+				foreach ( $marquee_images as $marquee_image ) :
+					?>
 					<div class="sg-marquee-item">
-						<img src="https://images.unsplash.com/photo-1486218119243-13883505764c?w=800&amp;q=80" alt="Skater on the move" loading="lazy">
+						<img src="<?php echo esc_url( $marquee_image[0] ); ?>" alt="<?php echo esc_attr( $marquee_image[1] ); ?>" loading="lazy">
 					</div>
-				<?php endfor; ?>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
@@ -86,7 +103,7 @@ function stride_glide_render_stride_glide_moving_marquee( $attributes ) {
 /** Route map block render. */
 function stride_glide_render_stride_glide_route_map( $attributes ) {
 	ob_start(); ?>
-	<section class="sg-section">
+	<section class="sg-section" id="routes">
 		<div class="sg-container">
 			<p class="sg-eyebrow">Skating & running routes</p>
 			<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.6rem);">Mapped for safety</h2>
@@ -100,7 +117,7 @@ function stride_glide_render_stride_glide_route_map( $attributes ) {
 /** Stats dashboard block render. */
 function stride_glide_render_stride_glide_stats_dashboard( $attributes ) {
 	ob_start(); ?>
-	<section class="sg-section sg-section--ink">
+	<section class="sg-section sg-section--ink" id="stats">
 		<div class="sg-container">
 			<p class="sg-eyebrow">By the numbers</p>
 			<h2 class="sg-title sg-title--serif" style="font-size:clamp(1.8rem,3vw,2.8rem);">Our impact</h2>

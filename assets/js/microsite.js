@@ -40,23 +40,56 @@
 		});
 	}
 
-	// Interactive skating & running route map (Leaflet)
+	// Interactive skating & running route map (Leaflet, self-hosted; markers from Routes posts)
 	var mapEl = document.getElementById('sg-map');
 	if (mapEl && window.L) {
 		var config = window['stride-glide'] || {};
+		var data = config.mapData || {};
+		if (data.iconUrl) {
+			L.Icon.Default.prototype.options.iconUrl = data.iconUrl;
+			L.Icon.Default.prototype.options.iconRetinaUrl = data.icon2xUrl;
+			L.Icon.Default.prototype.options.shadowUrl = data.shadowUrl;
+		}
 		var tiles = config.mapTiles || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 		var map = L.map('sg-map', { scrollWheelZoom: false }).setView([51.455, 0.09], 12);
-		L.tileLayer(tiles, {
+		var tileLayer = L.tileLayer(tiles, {
 			attribution: '&copy; OpenStreetMap contributors',
 			maxZoom: 19
 		}).addTo(map);
-		var routes = [
-			[51.448, 0.042, 'Bexleyheath Park Loop', '3.2 km • Skating • Easy'],
-			[51.462, 0.071, 'Danson Park', '2.1 km • Running • Easy'],
-			[51.445, 0.219, 'Dartford Riverside Trail', '4.6 km • Running • Moderate']
-		];
-		routes.forEach(function (r) {
-			L.marker([r[0], r[1]]).addTo(map).bindPopup('<b>' + r[2] + '</b><br>' + r[3]);
+		// Fall back to CARTO basemap tiles if the primary tile host is blocked.
+		var fallbackUsed = false;
+		tileLayer.on('tileerror', function () {
+			if (!fallbackUsed) {
+				fallbackUsed = true;
+				L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+					attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+					subdomains: 'abcd',
+					maxZoom: 19
+				}).addTo(map);
+			}
 		});
+		setTimeout(function () { map.invalidateSize(); }, 500);
+		var escapeHtml = function (value) {
+			return String(value || '').replace(/[&<>"']/g, function (c) {
+				return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+			});
+		};
+		var items = (data.routes && data.routes.length)
+			? data.routes.map(function (r) { return [r.lat, r.lng, r.name, r.meta]; })
+			: [
+				[51.448, 0.042, 'Bexleyheath Park Loop', '3.2 km • Skating • Easy'],
+				[51.462, 0.071, 'Danson Park', '2.1 km • Running • Easy'],
+				[51.445, 0.219, 'Dartford Riverside Trail', '4.6 km • Running • Moderate']
+			];
+		var bounds = [];
+		items.forEach(function (r) {
+			if (!r[0] || !r[1]) { return; }
+			L.marker([r[0], r[1]]).addTo(map)
+				.bindPopup('<b>' + escapeHtml(r[2]) + '</b><br>' + escapeHtml(r[3]));
+			bounds.push([r[0], r[1]]);
+		});
+		if (bounds.length > 1) {
+			map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+		}
 	}
 })();

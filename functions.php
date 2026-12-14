@@ -67,21 +67,63 @@ function stride_glide_customizer( $wp_customize ) {
 }
 
 /**
+ * Route data for the interactive map (from Skating/Running Routes posts).
+ */
+function stride_glide_map_data() {
+	$items = array();
+	foreach ( array( 'skating_route' => 'Skating', 'running_route' => 'Running' ) as $post_type => $kind ) {
+		$query = new WP_Query( array(
+			'post_type'      => $post_type,
+			'posts_per_page' => -1,
+			'post_status'    => 'publish',
+			'no_found_rows'  => true,
+		) );
+		foreach ( $query->posts as $post ) {
+			$lat = (float) get_post_meta( $post->ID, 'route_lat', true );
+			$lng = (float) get_post_meta( $post->ID, 'route_lng', true );
+			if ( ! $lat || ! $lng ) {
+				continue;
+			}
+			$meta = trim( implode( ' • ', array_filter( array(
+				$kind,
+				get_post_meta( $post->ID, 'route_distance', true ),
+				get_post_meta( $post->ID, 'route_difficulty', true ),
+			) ) ) );
+			$items[] = array(
+				'name' => get_the_title( $post ),
+				'lat'  => $lat,
+				'lng'  => $lng,
+				'meta' => $meta,
+			);
+		}
+		wp_reset_postdata();
+	}
+	return array(
+		'routes'    => $items,
+		'iconUrl'   => STRIDE_GLIDE_THEME_URI . '/assets/img/leaflet/marker-icon.png',
+		'icon2xUrl' => STRIDE_GLIDE_THEME_URI . '/assets/img/leaflet/marker-icon-2x.png',
+		'shadowUrl' => STRIDE_GLIDE_THEME_URI . '/assets/img/leaflet/marker-shadow.png',
+	);
+}
+
+/**
  * Enqueue styles & scripts.
  */
 add_action( 'wp_enqueue_scripts', 'stride_glide_assets' );
 function stride_glide_assets() {
-	wp_enqueue_style( 'stride_glide-core', STRIDE_GLIDE_THEME_URI . '/assets/css/microsite.css', array(), '1.0.2' );
-	wp_enqueue_style( 'stride_glide-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,700&family=Spline+Sans+Mono:wght@400;600&display=swap', array(), '1.0.2' );
+	wp_enqueue_style( 'stride_glide-style', get_stylesheet_uri(), array(), '1.0.3' );
+	wp_enqueue_style( 'stride_glide-core', STRIDE_GLIDE_THEME_URI . '/assets/css/microsite.css', array( 'stride_glide-style' ), '1.0.3' );
+	wp_enqueue_style( 'stride_glide-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,700&family=Spline+Sans+Mono:wght@400;600&display=swap', array(), '1.0.3' );
 
 	// Leaflet (map) — loaded where the route-map block is present.
-	wp_enqueue_style( 'leaflet-css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', array(), '1.9.4' );
-	wp_enqueue_script( 'leaflet-js', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', array(), '1.9.4', true );
+	wp_enqueue_style( 'leaflet-css', STRIDE_GLIDE_THEME_URI . '/assets/vendor/leaflet.css', array( 'stride_glide-style' ), '1.9.4' );
+	wp_enqueue_script( 'leaflet-js', STRIDE_GLIDE_THEME_URI . '/assets/vendor/leaflet.js', array(), '1.9.4', true );
 
-	wp_enqueue_script( 'stride_glide-main', STRIDE_GLIDE_THEME_URI . '/assets/js/microsite.js', array( 'leaflet-js' ), '1.0.2', true );
+	wp_enqueue_script( 'stride_glide-main', STRIDE_GLIDE_THEME_URI . '/assets/js/microsite.js', array( 'leaflet-js' ), '1.0.3', true );
 
 	wp_localize_script( 'stride_glide-main', 'stride-glide', array(
 		'mapTiles'      => esc_url_raw( get_theme_mod( 'stride_glide_map_tiles', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' ) ),
+		'mapData'       => stride_glide_map_data(),
 		'heroVideoUrl'  => esc_url_raw( get_theme_mod( 'stride_glide_hero_video', '' ) ),
 		'nonce'         => wp_create_nonce( 'wp_rest' ),
 	) );
@@ -97,7 +139,7 @@ function stride_glide_block_editor_assets() {
 		'stride-glide-blocks-editor',
 		STRIDE_GLIDE_THEME_URI . '/assets/js/blocks-editor.js',
 		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' ),
-		'1.0.2',
+		'1.0.3',
 		true
 	);
 }
