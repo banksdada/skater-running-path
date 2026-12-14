@@ -20,7 +20,7 @@ Or download the ZIP from GitHub → Code → Download ZIP, then upload via **App
 
 ## 3. (Optional) Import filler/demo content
 
-The theme includes `demo-content.json` with 5 sample skating & running routes and 4 sample walking routes. It does **not** import automatically on production.
+The theme includes `demo-content.json` with 3 sample skating routes and 4 sample running routes (Bexleyheath & Dartford). It does **not** import automatically on production.
 
 To import on staging, add this to your `wp-config.php` (above `/* That's all, stop editing! */`):
 
@@ -28,7 +28,7 @@ To import on staging, add this to your `wp-config.php` (above `/* That's all, st
 define( 'STRIDE_GLIDE_DEMO_CONTENT', true );
 ```
 
-Then load any admin page. The skating and running routes will be created once, and a flag (`stride_glide_demo_content_imported`) prevents re-imports.
+Then load any admin page. The skating and running routes will be created once (existing titles are skipped if re-run), and a flag (`stride_glide_demo_content_imported_v2`) prevents re-imports.
 
 Remove the line from `wp-config.php` after importing if you don't want the importer active.
 
@@ -49,7 +49,10 @@ In the block editor, add these blocks in order:
 | **Moving Marquee** | Infinite scrolling skater & runner images |
 | **Stats Dashboard** | Animated number tickers, circular progress, bento stats |
 | **Route Map** | Interactive Leaflet skating-running-route map |
-| **Cartoon Illustrations** | SVG paw/bone/leash graphics + "every detail matters" section |
+| **Cartoon Illustrations** | Route illustrations + "every detail matters" section |
+| **Join CTA** | Interactive form with moving photos (menu Join link target) |
+
+> Tip: if the page is empty, the template automatically shows all sections in order — blocks are only needed to edit or reorder them.
 
 Each block has editable fields in the block inspector sidebar.
 
